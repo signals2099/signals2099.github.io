@@ -98,7 +98,7 @@ FREQS = [
             "en": ("Superintelligence and Robots", "AI and robots take the lead role: conscious, lawful, with rights, living alongside us.")}),
     ("body", {"vi": ("Y học và tuổi thọ", "Cơ thể được sửa chữa, tuổi già được chữa, người trăm tuổi vẫn chạy bộ."),
               "en": ("Medicine and Longevity", "Bodies get repaired, aging gets treated, and centenarians still go running.")}),
-    ("money", {"vi": ("Tài chính và việc làm", "Tiền mặt biến mất, máy làm gần hết việc, con người được trả công bằng gì."),
+    ("money", {"vi": ("Tiền và việc làm", "Tiền mặt biến mất, máy làm gần hết việc, con người được trả công bằng gì."),
                "en": ("Money and Work", "Cash disappears, machines do most of the work, and people get paid in new ways.")}),
     ("mind", {"vi": ("Trí tuệ con người", "Não bộ, ký ức, học tập và thế giới ảo: học một ngoại ngữ trong một giấc ngủ."),
               "en": ("The Human Mind", "Brains, memory, learning and virtual worlds: a new language learned in one night's sleep.")}),
