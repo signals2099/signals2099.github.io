@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://signals2099.com/sitemap.xml
