@@ -224,9 +224,62 @@ def pred_body():
     return svg(w, h, "", body, "Đường nhịp tim chuyển thành dòng thời gian từ năm 2030 đến 2075 giữa các tế bào")
 
 
+def pred_money():
+    """Dự đoán DD-02: lá số trăm năm, quỹ đạo các hành tinh, đồng xu mặt đồng hồ, dòng thời gian 2035 đến 2099."""
+    rng = random.Random(11)
+    w, h = 1600, 900
+    cx, cy = 1060, 370
+    orbits, planets = [], []
+    for i, (r, ang, pr, col) in enumerate(((140, 200, 7, "#DDE7FF"), (215, 320, 12, AMBER), (290, 35, 10, AMBER),
+                                            (365, 250, 9, TEAL), (440, 120, 8, TEAL))):
+        orbits.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{r}" ry="{r * .42:.0f}" fill="none" stroke="#3A4A75" '
+                      f'stroke-width="1.6" stroke-dasharray="{"6 8" if i % 2 else "2 0"}" opacity=".8"/>')
+        px, py = cx + r * math.cos(math.radians(ang)), cy + r * .42 * math.sin(math.radians(ang))
+        planets.append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="{pr * 2.6:.0f}" fill="url(#glowA)"/>'
+                       f'<circle cx="{px:.0f}" cy="{py:.0f}" r="{pr}" fill="{col}"/>')
+        if i == 2:  # Thổ tinh có vành
+            planets.append(f'<ellipse cx="{px:.0f}" cy="{py:.0f}" rx="{pr * 2.1:.0f}" ry="{pr * .6:.0f}" fill="none" '
+                           f'stroke="{AMBER}" stroke-width="2" transform="rotate(-18 {px:.0f} {py:.0f})"/>')
+    # vòng hoàng đạo chia 12 cung
+    zod = [f'<circle cx="{cx}" cy="{cy}" r="520" fill="none" stroke="{TEAL}" stroke-opacity=".18" stroke-width="2"/>',
+           f'<circle cx="{cx}" cy="{cy}" r="560" fill="none" stroke="{TEAL}" stroke-opacity=".12" stroke-width="1"/>']
+    for k in range(12):
+        a = math.radians(k * 30)
+        zod.append(f'<line x1="{cx + 520 * math.cos(a):.0f}" y1="{cy + 520 * math.sin(a):.0f}" '
+                   f'x2="{cx + 560 * math.cos(a):.0f}" y2="{cy + 560 * math.sin(a):.0f}" stroke="{TEAL}" stroke-opacity=".3" stroke-width="2"/>')
+    # đồng xu mặt đồng hồ ở tâm
+    ticks = "".join(f'<line x1="{cx + 52 * math.cos(math.radians(t * 30)):.1f}" y1="{cy + 52 * math.sin(math.radians(t * 30)):.1f}" '
+                    f'x2="{cx + 62 * math.cos(math.radians(t * 30)):.1f}" y2="{cy + 62 * math.sin(math.radians(t * 30)):.1f}" '
+                    f'stroke="#2B1B00" stroke-width="4" stroke-linecap="round"/>' for t in range(12))
+    coin = (f'<circle cx="{cx}" cy="{cy}" r="170" fill="url(#glowA)"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="74" fill="{AMBER}"/><circle cx="{cx}" cy="{cy}" r="66" fill="none" stroke="#2B1B00" stroke-width="2" opacity=".5"/>'
+            + ticks +
+            f'<line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy - 44}" stroke="#2B1B00" stroke-width="6" stroke-linecap="round"/>'
+            f'<line x1="{cx}" y1="{cy}" x2="{cx + 32}" y2="{cy + 14}" stroke="#2B1B00" stroke-width="6" stroke-linecap="round"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="7" fill="#2B1B00"/>')
+    # sao chổi
+    comet = (f'<path d="M300 150 L560 250" stroke="{TEAL}" stroke-width="14" stroke-linecap="round" opacity=".18" filter="url(#blur)"/>'
+             f'<path d="M330 162 L560 250" stroke="#DDE7FF" stroke-width="3" stroke-linecap="round" opacity=".55"/>'
+             f'<circle cx="562" cy="251" r="22" fill="url(#glowT)"/><circle cx="562" cy="251" r="6" fill="#F2F5FA"/>')
+    # dòng thời gian 7 cánh cổng
+    y0 = 680
+    yrs = (2035, 2045, 2055, 2065, 2075, 2085, 2099)
+    tl = [f'<line x1="80" y1="{y0}" x2="1520" y2="{y0}" stroke="{TEAL}" stroke-width="3" opacity=".7"/>']
+    for i, yr in enumerate(yrs):
+        x = 140 + i * 220
+        last = yr == 2099
+        tl.append(f'<rect x="{x - 15}" y="{y0 - 40}" width="30" height="40" rx="15" fill="none" stroke="{AMBER}" stroke-width="2.5" opacity=".9"/>'
+                  f'<circle cx="{x}" cy="{y0}" r="{18 if last else 12}" fill="url(#glowA)"/>'
+                  f'<circle cx="{x}" cy="{y0}" r="{8 if last else 5}" fill="{AMBER}"/>'
+                  f'<text x="{x}" y="{y0 + 44}" fill="#C9D3EA" font-family="DejaVu Sans Mono, monospace" font-size="24" '
+                  f'text-anchor="middle" opacity=".9">{yr}</text>')
+    body = (stars(rng, 110, w, h, ymax=640) + "".join(zod) + "".join(orbits) + coin + "".join(planets) + comet + "".join(tl))
+    return svg(w, h, "", body, "Lá số trăm năm: quỹ đạo các hành tinh quanh đồng xu mặt đồng hồ, sao chổi và dòng thời gian 2035 đến 2099")
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("hero", hero), ("th-000", first_signal), ("th-001", story_mirror), ("dd-01", pred_body)):
+    for name, fn in (("hero", hero), ("th-000", first_signal), ("th-001", story_mirror), ("dd-01", pred_body), ("dd-02", pred_money)):
         with open(os.path.join(OUT, name + ".svg"), "w", encoding="utf-8") as f:
             f.write(fn())
         print(name, os.path.getsize(os.path.join(OUT, name + ".svg")))

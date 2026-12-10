@@ -238,3 +238,6 @@ footer a{color:var(--soft)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{header.site,footer,.cta,.share,.progress,.btns{display:none}body{background:#fff;color:#000}a{color:#000}.post-cover{display:none}}
+
+.prose p.reading{border-left:2px solid var(--amber);padding:.2em 0 .2em 16px;color:var(--soft);font-size:.96em}
+.prose p.reading b{color:var(--amber);font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-right:6px}

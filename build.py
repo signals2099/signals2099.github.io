@@ -47,9 +47,9 @@ T = {
         cta_title="Mỗi vài ngày, một tín hiệu mới",
         cta_text="Theo dõi trang để không bỏ lỡ truyện và dự đoán tiếp theo.",
         note_label="Lưu ý.",
-        note="Truyện là hư cấu. Dự đoán là tưởng tượng cá nhân, không phải dự báo khoa học hay lời khuyên y tế. "
+        note="Truyện là hư cấu. Dự đoán là tưởng tượng cá nhân, không phải dự báo khoa học hay lời khuyên y tế, tài chính. "
              "Nội dung có sự hỗ trợ của AI; tác giả kiểm duyệt và chịu trách nhiệm.",
-        footer="© {y} Sunny Kepler. Nội dung hư cấu và dự đoán viễn tưởng, không phải dự báo khoa học hay lời khuyên y tế. "
+        footer="© {y} Sunny Kepler. Nội dung hư cấu và dự đoán viễn tưởng, không phải dự báo khoa học hay lời khuyên y tế, tài chính. "
                "Có sử dụng AI hỗ trợ soạn thảo, kể cả hình minh họa; tác giả kiểm duyệt và chịu trách nhiệm nội dung.",
         freq_label="Tần số", read_next="Đọc tiếp", share="Chia sẻ", copy="Sao chép liên kết", copied="Đã sao chép",
         stories_desc="Truyện ngắn viễn tưởng. Mỗi truyện là một tín hiệu gửi ngược từ năm 2099, đã được trạm thu giải mã.",
@@ -81,9 +81,9 @@ T = {
         cta_title="A new signal every few days",
         cta_text="Follow the page so you don't miss the next story or prediction.",
         note_label="Note.",
-        note="Stories are fiction. Predictions are personal imagination, not scientific forecasts or medical advice. "
+        note="Stories are fiction. Predictions are personal imagination, not scientific forecasts or medical or financial advice. "
              "Written with help from AI; the author reviews and is responsible for the content.",
-        footer="© {y} Sunny Kepler. Fiction and science fiction predictions, not scientific forecasts or medical advice. "
+        footer="© {y} Sunny Kepler. Fiction and science fiction predictions, not scientific forecasts or medical or financial advice. "
                "Written with help from AI, illustrations included; the author reviews and is responsible for the content.",
         freq_label="Frequency", read_next="Read next", share="Share", copy="Copy link", copied="Copied",
         stories_desc="Short science fiction stories. Each one is a signal sent back from 2099, decoded by the receiver.",
@@ -129,6 +129,17 @@ FREQ = dict(FREQS)
 # ---------------------------------------------------------------- bài viết
 # kind: story | pred. Thân bài lấy từ src/posts/<code_file>.<lang>.html
 POSTS = [
+    dict(code="TH-2099/DD-02", file="dd-02", kind="pred", date="2026-12-10", freq="money", img="dd-02",
+         vi=dict(slug="la-so-tram-nam-tien-va-viec-lam-2035-2099", read="5 phút đọc",
+                 title="Lá số một trăm năm của tiền và việc làm: 7 cánh cổng thời gian, 2035 đến 2099",
+                 desc="Bảy cánh cổng, mỗi mười năm một cánh, từ người sếp không có nhịp tim đến ngày chữ "
+                      "\u201cthất nghiệp\u201d bị xóa khỏi từ điển. Một mắt ngắm sao, một mắt nhìn số liệu.",
+                 alt="Quỹ đạo các hành tinh quay quanh một đồng xu mặt đồng hồ, sao chổi bay qua, dòng thời gian bảy cánh cổng từ 2035 đến 2099"),
+         en=dict(slug="hundred-year-horoscope-money-and-work-2035-2099", read="5 min read",
+                 title="A Hundred-Year Horoscope for Money and Work: 7 Time Gates, 2035 to 2099",
+                 desc="Seven gates, one every ten years, from a boss with no heartbeat to the day the word "
+                      "\u201cunemployed\u201d is deleted from the dictionary. One eye on the stars, one eye on the data.",
+                 alt="Planets orbiting a gold coin with a clock face, a comet passing by, and a timeline of seven gates from 2035 to 2099")),
     dict(code="TH-2099/DD-01", file="dd-01", kind="pred", date="2026-12-09", freq="body", img="dd-01",
          vi=dict(slug="10-du-doan-vien-tuong-ai-co-the-2030-2075", read="4 phút đọc",
                  title="10 dự đoán viễn tưởng của tôi về AI và cơ thể con người, 2030 đến 2075",
