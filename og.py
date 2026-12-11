@@ -14,7 +14,7 @@ OUT = os.path.join(ROOT, "static", "og")
 
 
 def make(p, lang):
-    cover = open(os.path.join(IMG, p["img"] + ".svg"), encoding="utf-8").read()
+    cover = open(os.path.join(IMG, p.get("img_" + lang, p["img"]) + ".svg"), encoding="utf-8").read()
     cover = re.sub(r'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"',
                    '<svg viewBox="0 0 1600 900" x="0" y="0" width="1200" height="630" preserveAspectRatio="xMidYMid slice"', cover, count=1)
     title = p[lang]["title"]
