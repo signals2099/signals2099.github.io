@@ -129,6 +129,17 @@ FREQ = dict(FREQS)
 # ---------------------------------------------------------------- bài viết
 # kind: story | pred. Thân bài lấy từ src/posts/<code_file>.<lang>.html
 POSTS = [
+    dict(code="TH-2099/DD-03", file="dd-03", kind="pred", date="2026-12-11", freq="transport", img="dd-03",
+         vi=dict(slug="7-canh-cong-thoi-gian-cua-nhung-con-duong-2035-2099", read="4 phút đọc",
+                 title="7 cánh cổng thời gian của những con đường, 2035 đến 2099",
+                 desc="Bảy cánh cổng, mỗi mười năm một cánh, từ tấm bằng lái xe cuối cùng đến ngày "
+                      "đôi chân trở thành phương tiện xa xỉ nhất hành tinh.",
+                 alt="Tranh màu nước: thành phố xanh, bãi đỗ xe nhiều tầng phủ cây và thác nước, tàu chạy trong ống kính, nhà nổi trên biển"),
+         en=dict(slug="7-time-gates-for-the-road-2035-2099", read="4 min read",
+                 title="7 Time Gates for the Road, 2035 to 2099",
+                 desc="Seven gates, one every ten years, from the last driver’s license ever issued to the day "
+                      "your own two feet become the planet’s ultimate luxury.",
+                 alt="Watercolor of a green city: a parking garage overgrown with trees and waterfalls, trains in glass tubes, floating houses on the sea")),
     dict(code="TH-2099/DD-02", file="dd-02", kind="pred", date="2026-12-10", freq="money", img="dd-02",
          vi=dict(slug="la-so-tram-nam-tien-va-viec-lam-2035-2099", read="5 phút đọc",
                  title="Lá số một trăm năm của tiền và việc làm: 7 cánh cổng thời gian, 2035 đến 2099",
