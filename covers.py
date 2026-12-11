@@ -279,7 +279,7 @@ def pred_money():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("hero", hero), ("th-000", first_signal), ("th-001", story_mirror), ("dd-01", pred_body), ("dd-02", pred_money)):
+    for name, fn in (("hero", hero), ("th-000", first_signal), ("th-001", story_mirror), ("dd-01", pred_body))):
         with open(os.path.join(OUT, name + ".svg"), "w", encoding="utf-8") as f:
             f.write(fn())
         print(name, os.path.getsize(os.path.join(OUT, name + ".svg")))
