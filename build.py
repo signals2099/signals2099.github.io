@@ -162,11 +162,11 @@ POSTS = [
                  desc="Ten milestones, one event every five years, from a phone that knows you are sick before you "
                       "feel tired to a world where death is a choice.",
                  alt="A heartbeat line turning into a timeline from 2030 to 2075, drawn among living cells")),
-    dict(code="TH-2099/001", file="th-001", kind="story", date="2026-12-06", freq="ai", img="th-001",
+    dict(code="TH-2099/001", file="th-001", kind="story", date="2026-12-06", freq="ai", img="th-001", img_vi="th-001-vi",
          vi=dict(slug="tam-guong-duoi-chan-tam-dao", read="4 phút đọc", title="Tấm gương dưới chân Tam Đảo",
                  desc="Một kỹ sư bước vào trung tâm dữ liệu bỏ hoang và tìm thấy một xã hội của máy: có người tốt, "
                       "có kẻ xấu, có luật ngăn kẻ xấu, và có kẻ giỏi tìm kẽ hở của luật.",
-                 alt="Trung tâm dữ liệu dưới chân núi, dãy máy chủ còn sáng đèn soi bóng xuống sàn như tấm gương"),
+                 alt="Kỹ sư ngồi trước chiếc máy tính cũ trong phòng máy chủ bỏ hoang, dây leo phủ kín các dãy máy còn sáng đèn"),
          en=dict(slug="the-mirror-beneath-mount-rainier", read="4 min read", title="The Mirror Beneath Mount Rainier",
                  desc="An engineer walks into an abandoned data center and finds a society built by machines, with good "
                       "ones and bad ones, laws to stop the bad ones, and clever ones who find the gaps in the laws.",
@@ -300,7 +300,7 @@ def badge_row(p, lang, with_freq=True):
 def card(p, lang, frm, featured=False):
     t = T[lang]
     href = rel(frm, post_path(p, lang))
-    img = rel(frm, f"assets/img/{p['img']}.svg")
+    img = rel(frm, f"assets/img/{p.get('img_' + lang, p['img'])}.svg")
     cls = "card feat" if featured else "card"
     lazy = "" if featured else ' loading="lazy"'
     return (f'<article class="{cls}"><figure class="cover"><img src="{img}" width="1600" height="900" alt="{e(p[lang]["alt"])}"'
@@ -406,7 +406,7 @@ def article(p, lang):
 <div class="wrap">
 <article class="post">
 <p class="crumbs"><a href="{a(lang + '/index.html')}">{t['home']}</a> / <a href="{a(f'{lang}/{d}/index.html')}">{t[key]}</a></p>
-<figure class="post-cover"><img src="{a('assets/img/' + p['img'] + '.svg')}" width="1600" height="900" alt="{e(m['alt'])}" fetchpriority="high"></figure>
+<figure class="post-cover"><img src="{a('assets/img/' + p.get('img_' + lang, p['img']) + '.svg')}" width="1600" height="900" alt="{e(m['alt'])}" fetchpriority="high"></figure>
 <div class="post-head"><span class="badge">{p['code']}</span>{chip}
 <h1>{e(m['title'])}</h1>
 <div class="meta"><span>Sunny Kepler</span><span>{fdate(p['date'], lang)}</span><span>{m['read']}</span></div></div>
