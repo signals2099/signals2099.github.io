@@ -129,6 +129,17 @@ FREQ = dict(FREQS)
 # ---------------------------------------------------------------- bài viết
 # kind: story | pred. Thân bài lấy từ src/posts/<code_file>.<lang>.html
 POSTS = [
+    dict(code="TH-2099/002", file="th-002", kind="story", date="2026-12-26", freq="body", img="th-002",
+         vi=dict(slug="toi-da-thay-het-co-the-minh", read="5 phút đọc",
+                 title="Tôi đã thay hết cơ thể mình",
+                 desc="Lời kể của một nhà khoa học 115 tuổi gửi về từ năm 2099: khu vườn nội tạng, những người thợ "
+                      "trong máu, và một vết thương ông không cho chữa.",
+                 alt="Tranh màu nước: nhà khoa học đứng trước gương trong phòng thí nghiệm, bên trái tim nuôi trong bình kính và hai ngọn nến"),
+         en=dict(slug="i-have-replaced-my-entire-body", read="5 min read",
+                 title="I Have Replaced My Entire Body",
+                 desc="A 115-year-old scientist sends word back from 2099: a garden of organs, a billion workers in his "
+                      "blood, and the one injury he refused to have cured.",
+                 alt="Watercolor of a scientist facing a mirror in his lab, beside a heart growing in a glass jar and two candles")),
     dict(code="TH-2099/DD-04", file="dd-04", kind="pred", date="2026-12-22", freq="mind", img="dd-04",
          vi=dict(slug="canh-cua-cuoi-cung-tri-oc-con-nguoi-2035-2099", read="4 phút đọc",
                  title="Cánh cửa cuối cùng: Trí óc con người, 2035 đến 2099",
